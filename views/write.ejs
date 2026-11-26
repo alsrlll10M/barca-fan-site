@@ -1,0 +1,12 @@
+<%- include('header') %>
+<div class="postbox">
+  <h2><%= boardName %> 글쓰기</h2>
+  <% if (error) { %><p class="err"><%= error %></p><% } %>
+  <form method="post" action="/board/<%= boardKey %>/write">
+    <input name="title" placeholder="제목" maxlength="200">
+    <textarea name="content" rows="12" placeholder="내용을 입력하세요"></textarea>
+    <button>등록</button>
+    <a class="btn gray" href="/board/<%= boardKey %>">취소</a>
+  </form>
+</div>
+<%- include('footer') %>

@@ -1,0 +1,54 @@
+<%- include('header') %>
+<div class="two">
+  <div class="panel">
+    <h3>📢 공지사항 <a class="more" href="/board/notice">더보기</a></h3>
+    <% if (notices.length === 0) { %><p class="empty">등록된 공지가 없습니다.</p><% } %>
+    <ul class="list">
+    <% notices.forEach(n => { %>
+      <li><a href="/post/<%= n.id %>"><%= n.title %></a><span><%= fmt(n.created_at) %></span></li>
+    <% }) %>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>💬 최신 글 <a class="more" href="/board/free">더보기</a></h3>
+    <% if (latest.length === 0) { %><p class="empty">아직 게시글이 없습니다.</p><% } %>
+    <ul class="list">
+    <% latest.forEach(n => { %>
+      <li><a href="/post/<%= n.id %>">[<%= boards[n.board] %>] <%= n.title %></a><span><%= fmt(n.created_at) %></span></li>
+    <% }) %>
+    </ul>
+  </div>
+</div>
+
+<div class="panel" id="schedule" style="margin-bottom:20px">
+  <h3>📅 올해 남은 경기 일정 <a class="more">한국 시간 기준 · 일정은 변경될 수 있어요</a></h3>
+  <% if (matches.length === 0) { %><p class="empty">올해 남은 경기가 없습니다.</p><% } %>
+  <table class="mtbl">
+  <% matches.forEach((m, i) => { %>
+    <tr class="<%= i === 0 ? 'next' : '' %>">
+      <td class="d"><%= m.d %> (<%= m.wd %>)<br><small><%= m.t %></small></td>
+      <td><span class="comp"><%= m.competition %></span></td>
+      <td><%= m.home_away === '홈' ? '바르셀로나 vs ' + m.opponent : m.opponent + ' vs 바르셀로나' %></td>
+      <td><span class="ha <%= m.home_away === '홈' ? 'h' : 'a' %>"><%= m.home_away %></span></td>
+      <td class="venue"><%= m.venue %></td>
+      <td><% if (i === 0) { %><b class="dday"><%= m.dday <= 0 ? 'D-DAY' : 'D-' + m.dday %></b><% } %></td>
+    </tr>
+  <% }) %>
+  </table>
+</div>
+
+<h2 id="players">⚽ 선수 소개</h2>
+<div class="pgrid">
+<% players.forEach(p => { %>
+  <a class="pcard" href="/player/<%= p.id %>">
+    <div class="num">#<%= p.shirt_number %></div>
+    <div class="pname"><%= p.name %><% if (favIds.includes(p.id)) { %> ★<% } %></div>
+    <div class="flagrow">
+      <% if (flagOf(p.nationality)) { %>
+        <img class="flag" src="https://flagcdn.com/w40/<%= flagOf(p.nationality) %>.png" alt="<%= p.nationality %>" title="<%= p.nationality %>">
+      <% } %>
+    </div>
+  </a>
+<% }) %>
+</div>
+<%- include('footer') %>

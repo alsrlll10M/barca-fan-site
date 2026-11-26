@@ -1,0 +1,30 @@
+<%- include('header') %>
+<div class="postbox">
+  <div class="pmeta"><%= boardName %></div>
+  <h2><%= post.title %></h2>
+  <div class="pmeta"><%= post.username %> · <%= fmt(post.created_at) %> · 조회 <%= post.views %></div>
+  <div class="pcontent"><%= post.content %></div>
+
+  <h3>댓글 <%= comments.length %></h3>
+  <% comments.forEach(c => { %>
+    <div class="cmt"><b><%= c.username %></b><small><%= fmt(c.created_at) %></small><br><%= c.content %></div>
+  <% }) %>
+  <% if (user) { %>
+    <form method="post" action="/post/<%= post.id %>/comment">
+      <input name="content" placeholder="댓글을 입력하세요" maxlength="500">
+      <button>댓글 등록</button>
+    </form>
+  <% } else { %>
+    <p class="empty">댓글을 쓰려면 로그인하세요.</p>
+  <% } %>
+
+  <p style="margin-top:20px">
+    <a class="btn gray" href="/board/<%= post.board %>">목록으로</a>
+    <% if (user && (user.id === post.user_id || user.role === 'admin')) { %>
+      <form method="post" action="/post/<%= post.id %>/delete" style="display:inline" onsubmit="return confirm('삭제할까요?')">
+        <button class="off">삭제</button>
+      </form>
+    <% } %>
+  </p>
+</div>
+<%- include('footer') %>

@@ -1,0 +1,26 @@
+<%- include('header') %>
+<h2><%= boardName %></h2>
+<% if (user && (boardKey !== 'notice' || user.role === 'admin')) { %>
+  <a class="btn right" href="/board/<%= boardKey %>/write">글쓰기</a>
+<% } else if (!user) { %>
+  <p class="empty right">글을 쓰려면 로그인하세요.</p>
+<% } %>
+<table class="tbl">
+  <tr><th width="60">번호</th><th>제목</th><th width="100">글쓴이</th><th width="100">날짜</th><th width="60">조회</th></tr>
+  <% if (posts.length === 0) { %><tr><td colspan="5" class="empty">게시글이 없습니다.</td></tr><% } %>
+  <% posts.forEach((p, i) => { %>
+  <tr>
+    <td><%= total - (page - 1) * 10 - i %></td>
+    <td class="t"><a href="/post/<%= p.id %>"><%= p.title %></a><% if (p.cnt > 0) { %> <b style="color:#A50044">[<%= p.cnt %>]</b><% } %></td>
+    <td><%= p.username %></td>
+    <td><%= fmt(p.created_at) %></td>
+    <td><%= p.views %></td>
+  </tr>
+  <% }) %>
+</table>
+<div class="pager">
+<% for (let i = 1; i <= totalPages; i++) { %>
+  <a class="<%= i === page ? 'cur' : '' %>" href="/board/<%= boardKey %>?page=<%= i %>"><%= i %></a>
+<% } %>
+</div>
+<%- include('footer') %>

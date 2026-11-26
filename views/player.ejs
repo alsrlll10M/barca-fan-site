@@ -1,0 +1,46 @@
+<%- include('header') %>
+<div class="profile">
+  <div class="photo">
+    <% if (p.image_url) { %>
+      <img src="<%= p.image_url %>" alt="<%= p.name %>" onerror="this.style.display='none'">
+    <% } else { %>
+      <%= p.name.charAt(0) %>
+    <% } %>
+  </div>
+  <div class="info">
+    <h2><%= p.name %> <small>#<%= p.shirt_number %></small></h2>
+    <table>
+      <tr><td>포지션</td><td><%= p.position %></td></tr>
+      <tr><td>국적</td><td>
+        <% if (flagOf(p.nationality)) { %><img class="flag" src="https://flagcdn.com/w40/<%= flagOf(p.nationality) %>.png" alt=""> <% } %><%= p.nationality %>
+      </td></tr>
+      <tr><td>바르셀로나 활동</td><td><%= p.period %></td></tr>
+    </table>
+    <h3>⚽ 선수 소개</h3>
+    <p><%= p.description %></p>
+    <h3>🏆 바르셀로나 업적</h3>
+    <ul>
+    <% (p.achievements || '').split('|').map(s => s.trim()).filter(Boolean).forEach(a => { %>
+      <li><%= a %></li>
+    <% }) %>
+    </ul>
+    <% if (user) { %>
+      <% if (isFav) { %>
+        <form method="post" action="/unfavorite/<%= p.id %>"><button class="off">즐겨찾기 해제</button></form>
+      <% } else { %>
+        <form method="post" action="/favorite/<%= p.id %>"><button>★ 즐겨찾기</button></form>
+      <% } %>
+    <% } else { %>
+      <p class="empty">로그인하면 즐겨찾기를 할 수 있어요.</p>
+    <% } %>
+    <% if (user && user.role === 'admin') { %>
+      <form method="post" action="/admin/player/<%= p.id %>/image" style="margin-top:16px">
+        <b>[관리자] 사진 주소 등록</b>
+        <input name="image_url" placeholder="https://로 시작하는 이미지 주소" value="<%= p.image_url || '' %>">
+        <button>저장</button>
+      </form>
+    <% } %>
+  </div>
+</div>
+<p><a href="/#players">← 선수 목록으로</a></p>
+<%- include('footer') %>

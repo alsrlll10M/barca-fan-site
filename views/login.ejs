@@ -1,0 +1,11 @@
+<%- include('header') %>
+<div class="box">
+  <h2>로그인</h2>
+  <% if (error) { %><p class="err"><%= error %></p><% } %>
+  <form method="post" action="/login">
+    <input name="username" placeholder="아이디">
+    <input name="password" type="password" placeholder="비밀번호">
+    <button>로그인</button>
+  </form>
+</div>
+<%- include('footer') %>
